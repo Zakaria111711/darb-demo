@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DARB design tokens</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="tokens-preview.css">
+</head>
+<body class="tp">
+<header class="tp-head"><div class="tp-wrap">
+  <p class="tp-label">Design system / review page</p>
+  <h1 class="tp-title"><span lang="ar" dir="rtl">دَرب</span> <span class="a">DARB</span></h1>
+  <p class="tp-lead">Asphalt, graphite, cool paper and one hi-vis lime accent. Every part of the template draws only from <code>tokens.css</code>. Source: <code>references/cars/ANALYSIS-CARS.md</code> R1 to R8.</p>
+</div></header>
+<section class="tp-sec" id="colour"><div class="tp-wrap">
+  <h2 class="tp-h2">Colour</h2>
+  <div class="sw-row"><figure class="sw"><div class="sw-chip" style="background:var(--ink)"></div><figcaption><strong>--ink</strong><span>#0B0D10</span><span>asphalt: hero, dark sections, text on paper</span></figcaption></figure><figure class="sw"><div class="sw-chip" style="background:var(--ink-raised)"></div><figcaption><strong>--ink-raised</strong><span>#14171B</span><span>cards on ink</span></figcaption></figure><figure class="sw"><div class="sw-chip" style="background:var(--stage)"></div><figcaption><strong>--stage</strong><span>#23272C</span><span>graphite: second dark stage</span></figcaption></figure><figure class="sw"><div class="sw-chip" style="background:var(--paper)"></div><figcaption><strong>--paper</strong><span>#ECEEF0</span><span>cool concrete: light cuts</span></figcaption></figure><figure class="sw"><div class="sw-chip" style="background:var(--surface)"></div><figcaption><strong>--surface</strong><span>#FFFFFF</span><span>cards on paper only</span></figcaption></figure><figure class="sw"><div class="sw-chip" style="background:var(--text-on-dark)"></div><figcaption><strong>--text-on-dark</strong><span>#F3F4F2</span><span>text on dark 17.64:1</span></figcaption></figure><figure class="sw"><div class="sw-chip" style="background:var(--text-muted-dark)"></div><figcaption><strong>--text-muted-dark</strong><span>#A9AFB6</span><span>secondary on dark 8.80:1</span></figcaption></figure><figure class="sw"><div class="sw-chip" style="background:var(--text-muted-light)"></div><figcaption><strong>--text-muted-light</strong><span>#5A626B</span><span>secondary on paper 5.32:1</span></figcaption></figure><figure class="sw"><div class="sw-chip" style="background:var(--accent)"></div><figcaption><strong>--accent</strong><span>#D4F23C</span><span>the ONE accent: 15.35:1 on ink. Never text on paper</span></figcaption></figure><figure class="sw"><div class="sw-chip" style="background:var(--accent-hover)"></div><figcaption><strong>--accent-hover</strong><span>#DAF459</span><span>button hover</span></figcaption></figure><figure class="sw"><div class="sw-chip" style="background:var(--accent-deep)"></div><figcaption><strong>--accent-deep</strong><span>#5F6D22</span><span>accent word / links on paper only 4.88:1</span></figcaption></figure><figure class="sw"><div class="sw-chip" style="background:var(--line-dark)"></div><figcaption><strong>--line-dark</strong><span>#2B3036</span><span>hairlines on dark</span></figcaption></figure><figure class="sw"><div class="sw-chip" style="background:var(--line-light)"></div><figcaption><strong>--line-light</strong><span>#D2D6DA</span><span>hairlines on paper</span></figcaption></figure></div>
+  <p class="tp-note">Backgrounds: --ink, --stage, --paper and ONE lime band. Lime is never text on paper (1.09:1): there the highlighted word uses --accent-deep. Only gradient: a bottom scrim on photos. No blue, purple, red or gold.</p>
+</div></section>
+<section class="tp-sec tp-sec-stage" id="type"><div class="tp-wrap">
+  <h2 class="tp-h2">Type: 2 families, 4 weights</h2>
+  <div class="fam">
+    <div class="fam-card"><p class="tp-label">Cairo 800 / 900 (Arabic + Latin): headings and all numerals</p><p class="f-d w900" lang="ar" dir="rtl">دربك يبدأ من هون</p><p class="f-d w800" lang="ar" dir="rtl">كل السيارات</p><p class="f-d w900" lang="en">Your road starts here</p><p class="f-d w800" lang="en">All cars</p></div>
+    <div class="fam-card"><p class="tp-label">Tajawal 400 / 700 (Arabic + Latin): body and UI</p><p class="f-t w400" lang="ar" dir="rtl">كل سيارة بتقرير فحص مكتوب وأوراقها كاملة.</p><p class="f-t w700" lang="ar" dir="rtl">اسأل عن سيارة عالواتساب</p><p class="f-t w400" lang="en">Every car has a written inspection report.</p><p class="f-t w700" lang="en">Ask about a car on WhatsApp</p></div>
+  </div>
+  <p class="tp-note">A highlighted word keeps the headline family and weight, only the colour changes. Arabic: never letter-spaced, never uppercase. No decorative or calligraphic face.</p>
+</div></section>
+<section class="tp-sec tp-sec-paper" id="scale"><div class="tp-wrap">
+  <h2 class="tp-h2">Type scale <span id="vw" class="tp-note"></span></h2>
+  <div class="sc"><code>--fs-display</code><div class="sc-ar s-disp" lang="ar" dir="rtl">دربك يبدأ من هون<i></i></div><div class="sc-en s-disp" lang="en" dir="ltr">Your road starts here</div></div><div class="sc"><code>--fs-h2</code><div class="sc-ar s-h2" lang="ar" dir="rtl">كل السيارات<i></i></div><div class="sc-en s-h2" lang="en" dir="ltr">All cars</div></div><div class="sc"><code>--fs-num</code><div class="sc-ar s-num" lang="ar" dir="rtl">1,300+<i></i></div><div class="sc-en s-num" lang="en" dir="ltr">1,300+</div></div><div class="sc"><code>--fs-h3</code><div class="sc-ar s-h3" lang="ar" dir="rtl">تويوتا كورولا 2018<i></i></div><div class="sc-en s-h3" lang="en" dir="ltr">Toyota Corolla 2018</div></div><div class="sc"><code>--fs-price</code><div class="sc-ar s-price" lang="ar" dir="rtl">$15,800<i></i></div><div class="sc-en s-price" lang="en" dir="ltr">$15,800</div></div><div class="sc"><code>--fs-lead</code><div class="sc-ar s-lead" lang="ar" dir="rtl">14 سيارة معروضة، والأسعار بالدولار<i></i></div><div class="sc-en s-lead" lang="en" dir="ltr">14 cars on display, prices in dollars</div></div><div class="sc"><code>--fs-body</code><div class="sc-ar s-body" lang="ar" dir="rtl">كل سيارة بتقرير فحص مكتوب وأوراقها كاملة<i></i></div><div class="sc-en s-body" lang="en" dir="ltr">Every car has a written inspection report and complete papers</div></div><div class="sc"><code>--fs-small</code><div class="sc-ar s-small" lang="ar" dir="rtl">الكيلومترات من عدّاد السيارة<i></i></div><div class="sc-en s-small" lang="en" dir="ltr">Mileage is from the car's odometer</div></div><div class="sc"><code>--fs-eyebrow</code><div class="sc-ar s-eye" lang="ar" dir="rtl">الحمدانية، حلب<i></i></div><div class="sc-en s-eye" lang="en" dir="ltr">Al-Hamdaniyah, Aleppo</div></div>
+  <p class="tp-note">H1 96 px at 1440 and 44 px at 390; body never under 16 px; small never under 13 px.</p>
+</div></section>
+<section class="tp-sec" id="space"><div class="tp-wrap">
+  <h2 class="tp-h2">Spacing</h2>
+  <div class="sp-row"><code>--sp-1</code><span class="sp-bar" style="width:var(--sp-1)"></span></div><div class="sp-row"><code>--sp-2</code><span class="sp-bar" style="width:var(--sp-2)"></span></div><div class="sp-row"><code>--sp-3</code><span class="sp-bar" style="width:var(--sp-3)"></span></div><div class="sp-row"><code>--sp-4</code><span class="sp-bar" style="width:var(--sp-4)"></span></div><div class="sp-row"><code>--sp-5</code><span class="sp-bar" style="width:var(--sp-5)"></span></div><div class="sp-row"><code>--sp-6</code><span class="sp-bar" style="width:var(--sp-6)"></span></div><div class="sp-row"><code>--sp-7</code><span class="sp-bar" style="width:var(--sp-7)"></span></div><div class="sp-row"><code>--sp-8</code><span class="sp-bar" style="width:var(--sp-8)"></span></div><div class="sp-row"><code>--sp-9</code><span class="sp-bar" style="width:var(--sp-9)"></span></div><div class="sp-row"><code>--sp-10</code><span class="sp-bar" style="width:var(--sp-10)"></span></div><div class="sp-row"><code>--sp-11</code><span class="sp-bar" style="width:var(--sp-11)"></span></div>
+  <p class="tp-note">Section padding --section-y: 80 px on phones, 128 px on desktop. Container 1280 px, gutter 20 / 40 px, grid gap 16 / 24 px, card padding 24 px.</p>
+</div></section>
+<section class="tp-sec tp-sec-paper" id="shape"><div class="tp-wrap">
+  <h2 class="tp-h2">Shape and buttons: one 2 px radius</h2>
+  <div class="shapes">
+    <div class="card"><h3 lang="ar" dir="rtl">تويوتا كورولا <span class="num">2018</span></h3><p lang="ar" dir="rtl">92,000 كم، أوتوماتيك.</p><p class="price">$15,800</p></div>
+    <div class="card"><h3 lang="en">Toyota Corolla <span class="num">2018</span></h3><p lang="en">92,000 km, automatic.</p><p class="price">$15,800</p></div>
+  </div>
+  <div class="row"><a class="btn btn-ink" href="#shape" lang="ar" dir="rtl">اسأل عالواتساب</a><a class="chip" href="#shape" lang="ar" dir="rtl">الكل</a><a class="chip on" href="#shape" lang="ar" dir="rtl">SUV</a></div>
+  <p class="tp-note">Cards, buttons, chips and photos share --radius. Hover on a car card: photo scale 1.04 in 600 ms. Chips: 44 px high, active = ink fill on paper (lime on dark).</p>
+</div></section>
+<section class="tp-sec tp-sec-stage" id="dark"><div class="tp-wrap">
+  <h2 class="tp-h2">On dark: lime button and word</h2>
+  <p class="tp-big" lang="ar" dir="rtl">دربك يبدأ من <span class="a">هون</span></p>
+  <div class="row"><a class="btn btn-primary" href="#dark" lang="ar" dir="rtl">اسأل عن سيارة عالواتساب</a><a class="chip chip-d on" href="#dark" lang="ar" dir="rtl">الكل</a><a class="chip chip-d" href="#dark" lang="ar" dir="rtl">مستعمل</a></div>
+</div></section>
+<section class="tp-sec" id="photos"><div class="tp-wrap">
+  <h2 class="tp-h2">Photo grade</h2>
+  <div class="photos"><figure><img src="assets/car-01.webp" alt="" width="800" height="600" loading="lazy"><figcaption>car-01</figcaption></figure><figure><img src="assets/car-02.webp" alt="" width="800" height="600" loading="lazy"><figcaption>car-02</figcaption></figure><figure><img src="assets/car-04.webp" alt="" width="800" height="600" loading="lazy"><figcaption>car-04</figcaption></figure><figure><img src="assets/car-07.webp" alt="" width="800" height="600" loading="lazy"><figcaption>car-07</figcaption></figure><figure><img src="assets/car-09.webp" alt="" width="800" height="600" loading="lazy"><figcaption>car-09</figcaption></figure><figure><img src="assets/car-11.webp" alt="" width="800" height="600" loading="lazy"><figcaption>car-11</figcaption></figure><figure><img src="assets/car-13.webp" alt="" width="800" height="600" loading="lazy"><figcaption>car-13</figcaption></figure><figure><img src="assets/hero.webp" alt="" width="1920" height="1080" loading="lazy"><figcaption>hero</figcaption></figure><figure><img src="assets/showroom.webp" alt="" width="1200" height="800" loading="lazy"><figcaption>showroom</figcaption></figure><figure><img src="assets/story-papers.webp" alt="" width="1200" height="800" loading="lazy"><figcaption>story-papers</figcaption></figure><figure><img src="assets/story-scan.webp" alt="" width="1200" height="800" loading="lazy"><figcaption>story-scan</figcaption></figure><figure><img src="assets/story-body.webp" alt="" width="1200" height="800" loading="lazy"><figcaption>story-body</figcaption></figure><figure><img src="assets/story-road.webp" alt="" width="1200" height="800" loading="lazy"><figcaption>story-road</figcaption></figure><figure><img src="assets/keys.webp" alt="" width="1200" height="800" loading="lazy"><figcaption>keys</figcaption></figure></div>
+  <p class="tp-note">One grade for all (scripts/darb-photos.sh): cast neutralised, mid-tone gamma to a low-key target, contrast +8 %, saturation -12 %, cool-neutral balance, shadows lifted to the asphalt colour, highlights below white. No vignette, glow or HDR look.</p>
+</div></section>
+<script src="tokens-preview.js" defer></script>
+</body>
+</html>

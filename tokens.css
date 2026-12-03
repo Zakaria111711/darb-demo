@@ -1,0 +1,202 @@
+/* ==========================================================================
+   DARB | درب  -  design tokens (the ONLY file allowed to contain raw values)
+   Visual authority: references/cars/ANALYSIS-CARS.md ("Rules for DARB", R1 to R11) + templates/cars-darb/CONTENT-PLAN.md.
+   Every other CSS/HTML file uses var(--...) only. Check: node tools/tokens-lint.js cars-darb
+   Media queries cannot use variables, so the breakpoints live here as a note:
+     --bp-md = 48em (768px)   --bp-lg = 64em (1024px)   use @media (min-width: 48em) / (min-width: 64em)
+   ========================================================================== */
+
+:root {
+  /* ---- A. COLOUR: asphalt + graphite + cool paper, ONE accent (hi-vis lime) ---- */
+  --ink:               #0B0D10;   /* asphalt: hero, main dark sections, text on paper. #F3F4F2 on it 17.64:1 */
+  --ink-raised:        #14171B;   /* cards and panels on ink */
+  --stage:             #23272C;   /* graphite: second dark stage (pinned story, steps, location) */
+  --paper:             #ECEEF0;   /* cool concrete: hard-cut light sections. ink on it 16.73:1 */
+  --surface:           #FFFFFF;   /* cards on paper only, never a page background */
+  --text-on-dark:      #F3F4F2;   /* text on ink / stage */
+  --text-muted-dark:   #A9AFB6;   /* secondary text on dark. 8.80:1 on ink, 6.79:1 on stage */
+  --text-muted-light:  #5A626B;   /* secondary text on paper / white. 5.32:1 / 6.19:1 */
+  --accent:            #D4F23C;   /* hi-vis lime: buttons, highlighted word on dark, active chip, progress line, numbers band. 15.35:1 on ink. NEVER text on paper */
+  --on-accent:         #0B0D10;   /* label on accent. 15.35:1 */
+  --accent-hover:      #DAF459;   /* button hover (ink label 15.81:1) */
+  --accent-deep:       #5F6D22;   /* highlighted word and links on paper / white ONLY, never body text. 4.88:1 on paper */
+  --line-dark:         #2B3036;   /* hairlines on dark */
+  --line-light:        #D2D6DA;   /* hairlines on paper */
+  --theme-color:       #0B0D10;   /* <meta name="theme-color"> */
+  --focus-dark:        var(--accent);
+  --focus-light:       var(--ink);
+  --selection:         var(--accent);
+  --selection-text:    var(--ink);
+
+  /* the only gradient: a bottom scrim on the hero and on poster-card captions */
+  --scrim:             linear-gradient(to top, rgb(11 13 16 / 0.85), rgb(11 13 16 / 0));
+  --scrim-hero:        linear-gradient(to top, rgb(11 13 16 / 0.85) 0%, rgb(11 13 16 / 0) 55%), linear-gradient(to bottom, rgb(11 13 16 / 0.8) 0%, rgb(11 13 16 / 0) 40%);   /* hero: bottom scrim for the text, top scrim for nav and eyebrow */
+  --shadow-card-hover: 0 1.5rem 3rem -1.5rem rgb(11 13 16 / 0.35);
+  --shadow-fab:        0 0.5rem 1.5rem rgb(11 13 16 / 0.45);
+
+  /* ---- B. TYPOGRAPHY: 2 families (Arabic + latin subsets of each), 4 weights. No decorative face ---- */
+  --font-display: "Cairo", "Tajawal", sans-serif;     /* headings AND all numerals, AR + EN. 800, 900 */
+  --font-text:    "Tajawal", "Cairo", sans-serif;     /* body and UI, AR + EN. 400, 700 */
+  --font-num-features: "tnum" 1, "lnum" 1;            /* tabular, lining digits */
+
+  --fw-regular: 400;
+  --fw-bold:    700;
+  --fw-head:    800;   /* h2, h3, numbers */
+  --fw-display: 900;   /* H1, hero word, big numerals */
+
+  /* type scale, min..max by clamp (px at 390 -> 1440) */
+  --fs-giant:    26vw;                                           /* hero ghost word, phones: fits the width in both languages */
+  --fs-display:  clamp(2.75rem, 1.2rem + 6.6vw, 6rem);           /* 44 -> 96  H1, ONE accent word */
+  --fs-h2:       clamp(2.125rem, 1.3rem + 3.5vw, 4rem);          /* 34 -> 64  plain section headings */
+  --fs-h3:       clamp(1.375rem, 1.1rem + 1.1vw, 1.75rem);       /* 22 -> 28  card names, step titles */
+  --fs-num:      clamp(3.25rem, 1.8rem + 5.5vw, 5.5rem);         /* 52 -> 88  counters, big numerals */
+  --fs-price:    clamp(1.5rem, 1.42rem + 0.3vw, 1.625rem);       /* 24 -> 26 */
+  --fs-lead:     clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);       /* 18 -> 21 */
+  --fs-body:     clamp(1.03rem, 1rem + 0.1vw, 1.094rem);         /* 16.5 -> 17.5 */
+  --fs-small:    clamp(0.875rem, 0.86rem + 0.1vw, 0.9375rem);    /* 14 -> 15 */
+  --fs-eyebrow:  clamp(0.78rem, 0.76rem + 0.1vw, 0.8125rem);     /* 12.5 -> 13 */
+  --fs-btn:      1.0625rem;                                      /* 17 */
+
+  --lh-display:  1.12;   /* Arabic; English page overrides to 1.02 below */
+  --lh-heading:  1.25;
+  --lh-body:     1.75;
+  --lh-small:    1.55;
+  --lh-tight:    1;
+  --ls-display:  0;
+  --ls-eyebrow:  0;                 /* Arabic is never letter-spaced; the English page sets 0.16em below */
+  --eyebrow-transform: none;
+  --measure:     36rem;             /* max line length (~58 Arabic characters, <= 62 Latin) */
+
+  /* ---- C. SPACING (4-pt scale) ---- */
+  --sp-1:  0.25rem;   /* 4 */
+  --sp-2:  0.5rem;    /* 8 */
+  --sp-3:  0.75rem;   /* 12 */
+  --sp-4:  1rem;      /* 16 */
+  --sp-5:  1.5rem;    /* 24 */
+  --sp-6:  2rem;      /* 32 */
+  --sp-7:  3rem;      /* 48 */
+  --sp-8:  4rem;      /* 64 */
+  --sp-9:  6rem;      /* 96 */
+  --sp-10: 8rem;      /* 128 */
+  --sp-11: 10rem;     /* 160 */
+
+  --section-y:   clamp(5rem, 3.1rem + 5.4vw, 8rem);          /* 80 mobile -> 128 desktop, top and bottom */
+  --head-gap:    clamp(2rem, 1.3rem + 2.4vw, 4rem);          /* heading block -> content */
+  --grid-gap:    var(--sp-4);                                 /* 16 mobile, 24 from 768px */
+  --col-gap:     clamp(2rem, 0.8rem + 4vw, 4rem);
+  --container:   80rem;                                       /* 1280 */
+  --gutter:      1.25rem;                                     /* page side padding: 20 mobile, 40 from 768px */
+  --card-pad:    var(--sp-5);                                 /* 24 */
+  --nav-h:       4rem;                                        /* 64 phone header, 80 from 1024px */
+  --scroll-pad:  5.5rem;                                      /* scroll-margin-top on anchor targets (88) */
+  --tap-min:     3rem;                                        /* 48 touch target */
+
+  /* ---- D. SHAPE: ONE radius. Circles only for the hero reveal and the floating button ---- */
+  --radius:       2px;
+  --radius-round: 50%;
+  --border-dark:  1px solid var(--line-dark);
+  --border-light: 1px solid var(--line-light);
+  --btn-h:        3.5rem;    /* 56 */
+  --btn-px:       2rem;      /* 32 */
+  --btn-sm-h:     var(--tap-min);
+  --btn-sm-px:    var(--sp-5);
+  --chip-h:       2.75rem;   /* 44 */
+  --focus-w:      3px;
+  --focus-offset: 3px;
+  --hairline:     1px;
+  --bar-h:        4rem;      /* mobile fixed bottom bar: 64 + safe area */
+  --safe-bottom:  env(safe-area-inset-bottom, 0px);
+  --wa-size:      3.5rem;    /* 56 floating WhatsApp circle */
+
+  /* ---- E. PHOTO RATIOS and sizes ---- */
+  --ratio-hero:   16 / 9;
+  --ratio-hero-m: 1 / 1;
+  --ratio-card:   4 / 3;     /* grid card photo */
+  --ratio-poster: 4 / 5;     /* featured rail poster */
+  --ratio-wide:   3 / 2;
+  --hero-min-h:   42rem;     /* 672 min height of the desktop hero (100svh, min 680) */
+  --rail-card-w:  82%;       /* featured card width on phones (snap rail) */
+  --map-h:        clamp(18rem, 12rem + 24vw, 28rem);
+
+  /* ---- F. MOTION (transform, opacity, clip-path only; reduced-motion stops all) ---- */
+  --ease:          cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast:        180ms;
+  --t-med:         320ms;
+  --t-link:        300ms;
+  --t-hover:       600ms;
+  --t-reveal:      800ms;
+  --t-clip:        1100ms;
+  --t-count:       900ms;
+  --t-zoom:        6s;
+  --stagger:       90ms;
+  --reveal-shift:  2.5rem;   /* 40 headline rise */
+  --reveal-shift-sm: 1.25rem;/* 20 text swap in the pinned story */
+  --hover-scale:   1.04;
+  --hero-zoom:     1.08;
+  --pin-count:     4;
+}
+
+@media (min-width: 48em) {
+  :root {
+    --fs-giant:   18vw;
+    --gutter:     2.5rem;     /* 40 */
+    --grid-gap:   var(--sp-5);/* 24 */
+    --stagger:    90ms;
+  }
+}
+@media (min-width: 64em) {
+  :root { --nav-h: 5rem; }    /* 80 */
+}
+@media (max-width: 47.99em) {
+  :root { --stagger: 70ms; }
+}
+
+/* English page: tighter display line-height, tracked caps eyebrows. Arabic is never tracked or uppercased. */
+html[lang="en"] {
+  --lh-display:  1.02;
+  --ls-eyebrow:  0.16em;
+  --eyebrow-transform: uppercase;
+}
+
+/* ---- G. A1.1 additions: pinned story, hero layers, rail, chips, parallax, delays ---- */
+:root {
+  --pin-h:         300vh;    /* pinned story scroll length, phones (desktop below) */
+  --stage-h:       calc(100svh - var(--nav-h));
+  --hero-tint:     0.25;     /* flat ink tint over the hero photo (not a gradient) */
+  --word-stroke:   calc(var(--hairline) * 2);
+  --word-opacity:  0.16;
+  --word-shift:    6vw;      /* hero word drifts this far over the first screen of scroll */
+  --t-xfade:       700ms;    /* pinned story image cross-fade */
+  --t-in:          500ms;    /* pinned story text in */
+  --t-out:         300ms;
+  --t-word:        900ms;
+  --t-map:         400ms;
+  --delay-1:       300ms;
+  --delay-2:       450ms;
+  --delay-3:       600ms;
+  --delay-4:       800ms;
+  --enter-shift:   0.75rem;  /* 12 filter-chip card enter */
+  --mask-pad:      0.14em;
+  --rail-gap:      var(--sp-4);
+  --poster-min-h:  26rem;
+  --px-frame:      var(--ratio-wide);
+  --px-over:       8%;       /* parallax image overscan per side */
+  --faq-w:         52rem;
+  --tip-delay:     4s;
+  --dot-size:      var(--sp-5);
+  --scroll-h:      var(--sp-8);
+  --pin-photo-h:   32rem;
+  --facts-w:       20rem;    /* hero facts column */
+  --t-scroll-dot:  2s;
+  --t-pulse:       2.4s;
+  --enter-stagger: 40ms;     /* filter: card enter stagger */
+  --step-n-scale:  0.85;     /* pinned story: number starts this size */
+  --grain-opacity: 0.07;
+  --grain-size:    10rem;    /* 160 px noise tile */
+  --grain-step:    0.9s;
+  --word-top:      calc(var(--nav-h) + var(--sp-6));
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (min-width: 48em) {
+  :root { --pin-h: 400vh; --rail-gap: var(--sp-5); }
+}
